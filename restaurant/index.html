@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>炭火割烹 燈 AKARI ｜ 銀座の炭火割烹・おまかせコース</title>
+<meta name="description" content="銀座の炭火割烹「燈 -AKARI-」。紀州備長炭で焼き上げる旬の一皿と、日本酒のペアリング。カウンター10席・完全予約制。">
+<meta property="og:title" content="炭火割烹 燈 AKARI">
+<meta property="og:description" content="炭と、火と、季節の一皿。銀座の炭火割烹。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ===== LOADER (#1 #2 #3) ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__curtain loader__curtain--top"></div>
+  <div class="loader__curtain loader__curtain--bottom"></div>
+  <div class="loader__inner">
+    <svg class="loader__logo" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52"/>
+      <path d="M60 22 C44 46 40 62 48 78 C52 86 58 92 60 98 C62 92 68 86 72 78 C80 62 76 46 60 22 Z"/>
+      <path d="M60 52 C54 62 54 72 60 84 C66 72 66 62 60 52 Z"/>
+    </svg>
+    <p class="loader__name">燈 <span>AKARI</span></p>
+    <p class="loader__count"><span id="loaderCount">0</span><small>%</small></p>
+  </div>
+</div>
+
+<!-- ===== GLOBAL FX ===== -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<canvas class="burst" id="burst" aria-hidden="true"></canvas>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <a href="#top" class="logo" data-cursor="TOP">
+    <span class="logo__mark">燈</span>
+    <span class="logo__text shimmer">AKARI</span>
+  </a>
+  <nav class="nav" aria-label="メインナビゲーション">
+    <ul>
+      <li><a href="#concept" class="nav__link"><span class="roll" data-text="Concept">Concept</span></a></li>
+      <li><a href="#menu" class="nav__link"><span class="roll" data-text="Menu">Menu</span></a></li>
+      <li><a href="#course" class="nav__link"><span class="roll" data-text="Course">Course</span></a></li>
+      <li><a href="#chef" class="nav__link"><span class="roll" data-text="Chef">Chef</span></a></li>
+      <li><a href="#gallery" class="nav__link"><span class="roll" data-text="Gallery">Gallery</span></a></li>
+      <li><a href="#access" class="nav__link"><span class="roll" data-text="Access">Access</span></a></li>
+    </ul>
+  </nav>
+  <a href="#reserve" class="btn btn--sm btn--fill magnetic header__cta"><span>ご予約</span></a>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="fullmenu" id="fullmenu" aria-hidden="true">
+  <ul class="fullmenu__list">
+    <li><a href="#concept"><small>01</small>こだわり</a></li>
+    <li><a href="#menu"><small>02</small>お品書き</a></li>
+    <li><a href="#course"><small>03</small>おまかせコース</a></li>
+    <li><a href="#seasons"><small>04</small>四季</a></li>
+    <li><a href="#chef"><small>05</small>料理長</a></li>
+    <li><a href="#gallery"><small>06</small>ギャラリー</a></li>
+    <li><a href="#reserve"><small>07</small>ご予約</a></li>
+    <li><a href="#access"><small>08</small>アクセス</a></li>
+  </ul>
+  <div class="fullmenu__info">
+    <p>東京都中央区銀座0-0-0 燈ビル 2F</p>
+    <p>TEL 03-0000-0000</p>
+    <p>17:30 — 23:00 ／ 日曜定休</p>
+  </div>
+</div>
+
+<main>
+<!-- ===== HERO (#4–#8) ===== -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <div class="hero__layer hero__layer--glow"></div>
+    <div class="hero__layer hero__layer--grill"></div>
+  </div>
+  <canvas class="hero__embers" id="embers"></canvas>
+  <div class="hero__smoke"><i></i><i></i><i></i></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow blur-in">GINZA &middot; SUMIBI KAPPO &middot; SINCE 2009</p>
+    <h1 class="hero__title split-chars">炭と、火と、<br>季節の一皿。</h1>
+    <p class="hero__lead blur-in">紀州備長炭の遠赤外線が、素材の奥に眠る旨みを呼び覚ます。<br>カウンター十席、一夜かぎりのおまかせを。</p>
+    <div class="hero__cta blur-in">
+      <a href="#reserve" class="btn btn--fill shine magnetic ripple" data-cursor="BOOK"><span>席を予約する</span><i class="arrow">→</i></a>
+      <a href="#course" class="btn btn--line magnetic ripple"><span>コースを見る</span><i class="arrow">→</i></a>
+    </div>
+  </div>
+
+  <p class="hero__vertical vtext">一期一会の、火入れ。</p>
+
+  <div class="hero__badge rotate-badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <text><textPath href="#circlePath">BINCHOTAN CHARCOAL · OMAKASE · GINZA TOKYO · </textPath></text>
+    </svg>
+    <span class="rotate-badge__center">炭</span>
+  </div>
+
+  <a href="#concept" class="scroll-ind" aria-label="スクロール">
+    <span>Scroll</span><i></i>
+  </a>
+</section>
+
+<!-- ===== MARQUEE (#35 #36) ===== -->
+<div class="marquee" data-marquee>
+  <div class="marquee__track">
+    <span>SUMIBI KAPPO <em>✦</em> 炭火割烹 <em>✦</em> OMAKASE <em>✦</em> 旬 <em>✦</em> AKARI <em>✦</em> </span>
+    <span>SUMIBI KAPPO <em>✦</em> 炭火割烹 <em>✦</em> OMAKASE <em>✦</em> 旬 <em>✦</em> AKARI <em>✦</em> </span>
+    <span>SUMIBI KAPPO <em>✦</em> 炭火割烹 <em>✦</em> OMAKASE <em>✦</em> 旬 <em>✦</em> AKARI <em>✦</em> </span>
+    <span>SUMIBI KAPPO <em>✦</em> 炭火割烹 <em>✦</em> OMAKASE <em>✦</em> 旬 <em>✦</em> AKARI <em>✦</em> </span>
+  </div>
+</div>
+
+<!-- ===== CONCEPT ===== -->
+<section class="section concept" id="concept">
+  <div class="section__head">
+    <p class="eyebrow scramble" data-text="01 — CONCEPT">01 — CONCEPT</p>
+    <h2 class="h2 split-words">一本の炭が、<br>素材の声を引き出す。</h2>
+  </div>
+
+  <div class="concept__grid">
+    <div class="concept__visual" data-reveal="clip">
+      <div class="tilt" data-cursor="DRAG">
+        <div class="ph ph--tall" data-dish="wagyu" style="--h:18"></div>
+        <svg class="steam" viewBox="0 0 120 160" aria-hidden="true">
+          <path d="M30 150 C10 120 50 100 30 70 C10 40 50 20 30 0"/>
+          <path d="M60 150 C40 120 80 100 60 70 C40 40 80 20 60 0"/>
+          <path d="M90 150 C70 120 110 100 90 70 C70 40 110 20 90 0"/>
+        </svg>
+      </div>
+      <svg class="float-ing float-ing--1" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 C52 14 56 40 30 56 C4 40 8 14 30 4 Z"/><path d="M30 8 L30 52" class="vein"/></svg>
+      <svg class="float-ing float-ing--2" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 C52 14 56 40 30 56 C4 40 8 14 30 4 Z"/><path d="M30 8 L30 52" class="vein"/></svg>
+      <svg class="float-ing float-ing--3" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/></svg>
+      <div class="concept__para-num" data-speed="-0.15">炭</div>
+    </div>
+
+    <div class="concept__text">
+      <p class="lead line-mask">
+        <span class="lm"><span>素材が持つ本来の力を、</span></span>
+        <span class="lm"><span>炭の火だけで引き出す。</span></span>
+        <span class="lm"><span>それが燈の流儀です。</span></span>
+      </p>
+      <p class="body" data-reveal="fade-up">
+        毎朝豊洲と全国の契約漁港から届く魚介、指定牧場の黒毛和牛、京都の朝採れ野菜。
+        料理長が自ら選び抜いた素材を、<mark class="marker">1,000℃を超える備長炭</mark>の前で、
+        一皿ずつ見極めながら焼き上げます。
+      </p>
+      <p class="typewriter" data-text="— 火を見ずに、素材を見よ。"></p>
+
+      <svg class="draw draw--divider" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 10 C 60 0, 100 20, 160 10 S 260 0, 320 10 S 380 18, 400 10"/>
+      </svg>
+
+      <div class="counters" data-stagger>
+        <div class="counter"><b class="count" data-to="15">0</b><span>年</span><small>創業からの歳月</small></div>
+        <div class="counter"><b class="count" data-to="10">0</b><span>席</span><small>カウンターのみ</small></div>
+        <div class="counter"><b class="count" data-to="1200">0</b><span>℃</span><small>備長炭の最高温度</small></div>
+        <div class="counter"><b class="count" data-to="48">0</b><span>種</span><small>常備の日本酒</small></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="outline-fill" aria-hidden="true">SEASONAL&nbsp;CHARCOAL</p>
+</section>
+
+<!-- ===== SIGNATURE CARDS (#61 #62 #63) ===== -->
+<section class="section signature">
+  <div class="section__head section__head--center">
+    <p class="eyebrow scramble" data-text="SIGNATURE DISHES">SIGNATURE DISHES</p>
+    <h2 class="h2 split-words">燈を代表する、三つの皿。</h2>
+  </div>
+  <div class="cards" data-stagger>
+    <article class="card" data-cursor="VIEW">
+      <div class="card__img"><div class="ph" data-dish="wagyu" style="--h:8"></div></div>
+      <div class="card__body">
+        <p class="card__no">No.01</p>
+        <h3>黒毛和牛 A5 炭火焼</h3>
+        <p>表面を一瞬で焼き固め、余熱で芯まで火を通す。塩と山葵だけで。</p>
+      </div>
+      <span class="card__glare"></span>
+    </article>
+    <article class="card" data-cursor="VIEW">
+      <div class="card__img"><div class="ph" data-dish="fish" style="--h:28"></div></div>
+      <div class="card__body">
+        <p class="card__no">No.02</p>
+        <h3>のどぐろ 炭火塩焼</h3>
+        <p>皮目はぱりっと、身はしっとり。脂が炭に落ちる香りまでご馳走に。</p>
+      </div>
+      <span class="card__glare"></span>
+    </article>
+    <article class="card" data-cursor="VIEW">
+      <div class="card__img"><div class="ph" data-dish="rice" style="--h:38"></div></div>
+      <div class="card__body">
+        <p class="card__no">No.03</p>
+        <h3>土鍋炊き 鯛めし</h3>
+        <p>目の前で蓋を開ける瞬間の湯気と香り。〆の一杯に。</p>
+      </div>
+      <span class="card__glare"></span>
+    </article>
+  </div>
+</section>
+
+<!-- ===== MENU (#59 #60 #64 #65 #68 #69) ===== -->
+<section class="section menu" id="menu">
+  <div class="section__head">
+    <p class="eyebrow scramble" data-text="02 — À LA CARTE">02 — À LA CARTE</p>
+    <h2 class="h2 split-words">お品書き</h2>
+    <p class="section__note" data-reveal="fade-right">※ 仕入れにより内容が変わります。価格は税込です。</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab is-active" data-filter="all" role="tab">すべて</button>
+    <button class="tab" data-filter="grill" role="tab">炭火焼</button>
+    <button class="tab" data-filter="sea" role="tab">海の幸</button>
+    <button class="tab" data-filter="finish" role="tab">椀・〆・甘味</button>
+    <span class="tabs__ind" aria-hidden="true"></span>
+  </div>
+
+  <ul class="menu-list" data-stagger>
+    <li class="menu-item" data-cat="sea" data-dish-hover="sashimi">
+      <div class="menu-item__row"><span class="menu-item__name">本鮪 大トロ 炙り造り <em class="season-badge">旬</em></span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="4800">0</b></span></div>
+      <p class="menu-item__desc">大間産。表面だけを炭で炙り、脂の甘みを立たせて。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.55"></i></div>
+    </li>
+    <li class="menu-item" data-cat="grill" data-dish-hover="wagyu">
+      <div class="menu-item__row"><span class="menu-item__name">黒毛和牛 A5 サーロイン炭火焼</span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="6800">0</b></span></div>
+      <p class="menu-item__desc">指定牧場より一頭買い。藻塩と本山葵で。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.95"></i></div>
+    </li>
+    <li class="menu-item" data-cat="sea" data-dish-hover="sushi">
+      <div class="menu-item__row"><span class="menu-item__name">江戸前 握り五貫</span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="3600">0</b></span></div>
+      <p class="menu-item__desc">赤酢のシャリで。その日の仕入れから五種。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.2"></i></div>
+    </li>
+    <li class="menu-item" data-cat="grill" data-dish-hover="fish">
+      <div class="menu-item__row"><span class="menu-item__name">のどぐろ 炭火塩焼 <em class="season-badge">旬</em></span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="5200">0</b></span></div>
+      <p class="menu-item__desc">長崎産。皮目を香ばしく、身はふっくらと。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.85"></i></div>
+    </li>
+    <li class="menu-item" data-cat="sea" data-dish-hover="tempura">
+      <div class="menu-item__row"><span class="menu-item__name">天然車海老 天ぷら</span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="2400">0</b></span></div>
+      <p class="menu-item__desc">胡麻油を合わせた衣で軽やかに。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.1"></i></div>
+    </li>
+    <li class="menu-item" data-cat="finish" data-dish-hover="soup">
+      <div class="menu-item__row"><span class="menu-item__name">松茸の土瓶蒸し <em class="season-badge">旬</em></span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="3200">0</b></span></div>
+      <p class="menu-item__desc">利尻昆布と鮪節の一番出汁に、香りを閉じ込めて。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.3"></i></div>
+    </li>
+    <li class="menu-item" data-cat="finish" data-dish-hover="rice">
+      <div class="menu-item__row"><span class="menu-item__name">真鯛の土鍋ごはん</span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="2800">0</b></span></div>
+      <p class="menu-item__desc">炭火で焼いた鯛を丸ごと。二名様より。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.6"></i></div>
+    </li>
+    <li class="menu-item" data-cat="finish" data-dish-hover="dessert">
+      <div class="menu-item__row"><span class="menu-item__name">宇治抹茶のブリュレ</span><span class="menu-item__dots"></span><span class="menu-item__price">¥<b class="count" data-to="1200">0</b></span></div>
+      <p class="menu-item__desc">表面を炭で炙ったカラメルの香ばしさを。</p>
+      <div class="aroma"><span>炭香</span><i style="--v:.4"></i></div>
+    </li>
+  </ul>
+  <div class="menu-hover" id="menuHover" aria-hidden="true"><div class="menu-hover__inner"></div></div>
+</section>
+
+<!-- ===== COURSE (#66 #67) ===== -->
+<section class="section course" id="course">
+  <div class="course__grid">
+    <div class="course__side">
+      <p class="eyebrow scramble" data-text="03 — OMAKASE">03 — OMAKASE</p>
+      <h2 class="h2 split-words">燈 おまかせコース</h2>
+      <p class="course__price" data-reveal="zoom">¥<b class="count" data-to="22000">0</b><small>／ お一人様（税込・サ別）</small></p>
+      <p class="body" data-reveal="fade-up">季節の素材で綴る全七品。日本酒ペアリング（+¥9,800）もご用意しております。</p>
+      <a href="#reserve" class="btn btn--fill magnetic ripple" data-reveal="fade-up"><span>このコースで予約</span><i class="arrow">→</i></a>
+    </div>
+    <ol class="timeline" id="timeline">
+      <span class="timeline__line"><i></i></span>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>壱</b><span>先付</span><em>胡麻豆腐 雲丹 べっ甲餡</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>吉野本葛で練り上げた胡麻豆腐に、北海道産の雲丹を。冷たい一品で、夜のはじまりを。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>弐</b><span>椀物</span><em>松茸と鱧の吸い物</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>一番出汁に、炭で軽く炙った鱧と松茸。蓋を開けた瞬間の香りまでお楽しみください。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>参</b><span>造り</span><em>本鮪 鯛 烏賊</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>その日いちばんの魚を三種。煮切り醤油と藻塩、柑橘でお好みに。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>肆</b><span>焼物</span><em>のどぐろ 炭火塩焼</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>強火の遠火で皮目をぱりっと。脂の香りを纏わせて。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>伍</b><span>強肴</span><em>黒毛和牛 A5 炭火焼</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>コースの主役。サーロインを一枚焼きで、藻塩と本山葵を添えて。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>陸</b><span>食事</span><em>真鯛の土鍋ごはん 香の物 赤出汁</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>目の前で炊き上げる土鍋ごはん。お代わり自由、残りはおにぎりでお持ち帰りいただけます。</p></div></div></li>
+      <li class="acc" data-reveal="fade-left"><button class="acc__head"><b>漆</b><span>甘味</span><em>抹茶ブリュレ 季節の果実</em><i class="acc__icon"></i></button><div class="acc__body"><div><p>宇治抹茶のブリュレを炭で炙って。食後には煎茶をお淹れします。</p></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== SEASONS — horizontal scroll (#52) ===== -->
+<section class="hscroll" id="seasons">
+  <div class="hscroll__sticky">
+    <div class="hscroll__head">
+      <p class="eyebrow">04 — FOUR SEASONS</p>
+      <p class="hscroll__counter"><b id="seasonNo">01</b> / 04</p>
+    </div>
+    <div class="hscroll__track">
+      <article class="season" style="--h:340">
+        <p class="season__kanji">春</p>
+        <div class="season__img"><div class="ph" data-dish="sashimi" style="--h:340"></div></div>
+        <div class="season__txt"><h3>桜鱒と筍の木の芽焼</h3><p>雪解けの川を上る桜鱒を、朝掘りの筍と。</p></div>
+      </article>
+      <article class="season" style="--h:150">
+        <p class="season__kanji">夏</p>
+        <div class="season__img"><div class="ph" data-dish="fish" style="--h:150"></div></div>
+        <div class="season__txt"><h3>天然鮎の塩焼 蓼酢</h3><p>清流の香りごと、頭から尾まで。</p></div>
+      </article>
+      <article class="season" style="--h:25">
+        <p class="season__kanji">秋</p>
+        <div class="season__img"><div class="ph" data-dish="soup" style="--h:25"></div></div>
+        <div class="season__txt"><h3>松茸と鱧の土瓶蒸し</h3><p>名残の鱧と、走りの松茸が出会う季節。</p></div>
+      </article>
+      <article class="season" style="--h:200">
+        <p class="season__kanji">冬</p>
+        <div class="season__img"><div class="ph" data-dish="sushi" style="--h:200"></div></div>
+        <div class="season__txt"><h3>ずわい蟹の炭火焼</h3><p>甲羅ごと炭にかけ、蟹味噌と共に。</p></div>
+      </article>
+    </div>
+    <div class="hscroll__bar"><i></i></div>
+  </div>
+</section>
+
+<!-- ===== PAIRING FLIP CARDS (#70) ===== -->
+<section class="section pairing">
+  <div class="section__head section__head--center">
+    <p class="eyebrow scramble" data-text="SAKE PAIRING">SAKE PAIRING</p>
+    <h2 class="h2 split-words">一皿ごとに、一献を。</h2>
+    <p class="section__note" data-reveal="blur">カードにカーソルを合わせると（タップで）合わせる料理が現れます。</p>
+  </div>
+  <div class="flips" data-stagger>
+    <div class="flip" tabindex="0">
+      <div class="flip__inner">
+        <div class="flip__front"><span class="flip__label">純米大吟醸</span><p class="flip__name">山田錦 磨き二割三分</p><svg viewBox="0 0 80 120" class="bottle"><path d="M30 4h20v24c0 6 14 10 14 26v58c0 4-4 6-8 6H24c-4 0-8-2-8-6V54c0-16 14-20 14-26z"/></svg></div>
+        <div class="flip__back"><p>合わせる一皿</p><h4>本鮪 大トロ 炙り造り</h4><p class="small">華やかな吟醸香が、脂の甘みをすっと流す。</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0">
+      <div class="flip__inner">
+        <div class="flip__front"><span class="flip__label">生酛 純米</span><p class="flip__name">雄町 無濾過原酒</p><svg viewBox="0 0 80 120" class="bottle"><path d="M30 4h20v24c0 6 14 10 14 26v58c0 4-4 6-8 6H24c-4 0-8-2-8-6V54c0-16 14-20 14-26z"/></svg></div>
+        <div class="flip__back"><p>合わせる一皿</p><h4>黒毛和牛 A5 炭火焼</h4><p class="small">力強い酸と旨みが、炭の香ばしさと共鳴する。</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0">
+      <div class="flip__inner">
+        <div class="flip__front"><span class="flip__label">熟成古酒</span><p class="flip__name">十年貯蔵 山廃</p><svg viewBox="0 0 80 120" class="bottle"><path d="M30 4h20v24c0 6 14 10 14 26v58c0 4-4 6-8 6H24c-4 0-8-2-8-6V54c0-16 14-20 14-26z"/></svg></div>
+        <div class="flip__back"><p>合わせる一皿</p><h4>宇治抹茶のブリュレ</h4><p class="small">琥珀色の甘みが、焦がしカラメルに寄り添う。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHEF (#71–#76) ===== -->
+<section class="section chef" id="chef">
+  <div class="chef__grid">
+    <div class="chef__portrait">
+      <div class="chef__mask">
+        <svg viewBox="0 0 400 500" class="chef__svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="chefBg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#5a3a22"/><stop offset=".6" stop-color="#22170f"/><stop offset="1" stop-color="#0d0b09"/></radialGradient>
+            <linearGradient id="chefCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe8dc"/><stop offset="1" stop-color="#b9ae9c"/></linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#chefBg)"/>
+          <ellipse cx="200" cy="170" rx="62" ry="74" fill="#2a1d14"/>
+          <path d="M138 140 C140 80 260 80 262 140 C250 110 150 110 138 140 Z" fill="#0f0a07"/>
+          <rect x="128" y="96" width="144" height="34" rx="6" fill="#efe8dc"/>
+          <path d="M90 500 C90 330 140 270 200 270 C260 270 310 330 310 500 Z" fill="url(#chefCoat)"/>
+          <path d="M200 270 L170 330 L200 500 L230 330 Z" fill="#d8cfbf"/>
+          <path d="M200 270 L200 500" stroke="#9c9182" stroke-width="2"/>
+          <circle cx="214" cy="350" r="4" fill="#9c9182"/><circle cx="214" cy="390" r="4" fill="#9c9182"/>
+        </svg>
+      </div>
+      <span class="knife-slash" aria-hidden="true"></span>
+    </div>
+    <div class="chef__text">
+      <p class="eyebrow scramble" data-text="05 — THE CHEF">05 — THE CHEF</p>
+      <h2 class="h2 split-words">料理長 高瀬 誠</h2>
+      <p class="chef__en wave-hover">Makoto Takase</p>
+      <blockquote class="chef__quote">
+        <span class="quote-mark">“</span>
+        <p data-reveal="fade-up">炭は生き物です。<br>その日の湿度、素材の水分、お客様の会話の間。<br>すべてを感じて、火を置く場所を決めています。</p>
+      </blockquote>
+      <svg class="draw signature-svg" viewBox="0 0 320 90" aria-hidden="true">
+        <path d="M10 60 C 30 10, 50 10, 40 60 S 70 80, 90 40 C 100 20, 110 70, 130 50 C 150 30, 150 70, 175 45 C 190 30, 200 60, 215 50 S 250 20, 270 55 C 280 70, 300 40, 312 30"/>
+      </svg>
+      <ul class="chef__history" data-stagger>
+        <li><b class="count" data-to="1998" data-plain>0</b><span>京都の老舗料亭にて修業開始</span></li>
+        <li><b class="count" data-to="2006" data-plain>0</b><span>同料亭 焼場を任される</span></li>
+        <li><b class="count" data-to="2009" data-plain>0</b><span>銀座に「燈」を開店</span></li>
+      </ul>
+      <div class="awards" data-stagger>
+        <div class="award"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M50 22 L57 42 L78 42 L61 55 L67 76 L50 63 L33 76 L39 55 L22 42 L43 42 Z"/></svg><span>TOKYO GOURMET<br>AWARD 2025</span></div>
+        <div class="award"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M50 22 L57 42 L78 42 L61 55 L67 76 L50 63 L33 76 L39 55 L22 42 L43 42 Z"/></svg><span>JAPAN KAPPO<br>SELECTION</span></div>
+        <div class="award"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M50 22 L57 42 L78 42 L61 55 L67 76 L50 63 L33 76 L39 55 L22 42 L43 42 Z"/></svg><span>BEST SAKE<br>PAIRING 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPOTLIGHT (#84) ===== -->
+<section class="spotlight" id="spotlight" data-cursor="LIGHT">
+  <div class="spotlight__scene">
+    <p class="spotlight__title">夜の燈</p>
+    <p class="spotlight__sub">カウンター十席だけの、静かな夜。<br>カーソルで灯りをともしてください。</p>
+  </div>
+  <div class="spotlight__dark"></div>
+</section>
+
+<!-- ===== GALLERY (#77–#83) ===== -->
+<section class="section gallery" id="gallery">
+  <div class="section__head">
+    <p class="eyebrow scramble" data-text="06 — GALLERY">06 — GALLERY</p>
+    <h2 class="h2 split-words">器と、火と、景色。</h2>
+  </div>
+  <div class="masonry" id="masonry" data-stagger>
+    <figure class="g-item g-item--tall" data-cursor="OPEN"><div class="ph" data-dish="wagyu" style="--h:10"></div><figcaption>黒毛和牛 炭火焼</figcaption></figure>
+    <figure class="g-item" data-cursor="OPEN"><div class="ph" data-dish="sushi" style="--h:200"></div><figcaption>江戸前 握り</figcaption></figure>
+    <figure class="g-item" data-cursor="OPEN"><div class="ph" data-dish="sake" style="--h:40"></div><figcaption>冷酒 錫の酒器</figcaption></figure>
+    <figure class="g-item g-item--wide" data-cursor="OPEN"><div class="ph" data-dish="sashimi" style="--h:350"></div><figcaption>季節の造り</figcaption></figure>
+    <figure class="g-item" data-cursor="OPEN"><div class="ph" data-dish="tempura" style="--h:35"></div><figcaption>車海老 天ぷら</figcaption></figure>
+    <figure class="g-item g-item--tall" data-cursor="OPEN"><div class="ph" data-dish="soup" style="--h:120"></div><figcaption>松茸の土瓶蒸し</figcaption></figure>
+    <figure class="g-item" data-cursor="OPEN"><div class="ph" data-dish="dessert" style="--h:90"></div><figcaption>抹茶ブリュレ</figcaption></figure>
+    <figure class="g-item" data-cursor="OPEN"><div class="ph" data-dish="rice" style="--h:30"></div><figcaption>土鍋ごはん</figcaption></figure>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <div class="ph ph--sq" data-dish="fish" style="--h:20"></div>
+      <div class="ph ph--sq" data-dish="sake" style="--h:210"></div>
+      <div class="ph ph--sq" data-dish="wagyu" style="--h:0"></div>
+      <div class="ph ph--sq" data-dish="dessert" style="--h:100"></div>
+      <div class="ph ph--sq" data-dish="sushi" style="--h:330"></div>
+      <div class="ph ph--sq" data-dish="tempura" style="--h:45"></div>
+    </div>
+  </div>
+
+  <div class="drag" id="drag" data-cursor="DRAG">
+    <div class="drag__track">
+      <article class="drag__card"><div class="ph" data-dish="sashimi" style="--h:5"></div><p>先付から甘味まで、全七品</p></article>
+      <article class="drag__card"><div class="ph" data-dish="sake" style="--h:190"></div><p>常時48種の日本酒</p></article>
+      <article class="drag__card"><div class="ph" data-dish="fish" style="--h:30"></div><p>契約漁港から毎朝直送</p></article>
+      <article class="drag__card"><div class="ph" data-dish="rice" style="--h:50"></div><p>土鍋は一組ずつ炊き分け</p></article>
+      <article class="drag__card"><div class="ph" data-dish="wagyu" style="--h:350"></div><p>A5黒毛和牛を一頭買い</p></article>
+      <article class="drag__card"><div class="ph" data-dish="dessert" style="--h:110"></div><p>甘味まで炭の香りを</p></article>
+    </div>
+    <p class="drag__hint">← DRAG →</p>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" aria-label="閉じる">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" aria-label="前へ">‹</button>
+  <div class="lightbox__stage"><div class="lightbox__img"></div><p class="lightbox__cap"></p></div>
+  <button class="lightbox__nav lightbox__nav--next" aria-label="次へ">›</button>
+</div>
+
+<!-- ===== REVIEWS (#85–#89) ===== -->
+<section class="section reviews" id="voice">
+  <div class="section__head section__head--center">
+    <p class="eyebrow scramble" data-text="07 — VOICE">07 — VOICE</p>
+    <h2 class="h2 split-words">お客様の声</h2>
+  </div>
+  <div class="press" id="press" data-reveal="flip">
+    <p class="press__quote is-active">「銀座で最も“火”が美しいカウンター」<small>— 月刊 美味手帖</small></p>
+    <p class="press__quote">「炭の扱いにおいて、右に出る者はいない」<small>— 食の旅人 編集部</small></p>
+    <p class="press__quote">「一皿ごとに季節が変わる、贅沢な二時間」<small>— 週刊 東京グルメ</small></p>
+  </div>
+  <div class="stack" id="stack" data-cursor="SWIPE">
+    <article class="review"><div class="stars" style="--r:5"><i></i></div><p>記念日に伺いました。目の前で焼き上がる和牛の香り、土鍋の蓋を開けた瞬間の歓声。一生の思い出です。</p><footer>K.M 様 ／ 結婚記念日</footer></article>
+    <article class="review"><div class="stars" style="--r:5"><i></i></div><p>日本酒のペアリングが秀逸。一皿ごとに丁寧な説明があり、海外からのゲストも大満足でした。</p><footer>R.T 様 ／ 会食</footer></article>
+    <article class="review"><div class="stars" style="--r:4.5"><i></i></div><p>のどぐろの塩焼が忘れられません。季節ごとに通いたくなるお店です。</p><footer>A.S 様 ／ 常連</footer></article>
+    <article class="review"><div class="stars" style="--r:5"><i></i></div><p>カウンター越しの料理長との会話も楽しい。炭の話を聞きながらの食事は格別でした。</p><footer>Y.H 様 ／ ご夫婦</footer></article>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- ===== RESERVE (#90–#96) ===== -->
+<section class="section reserve" id="reserve">
+  <div class="reserve__grid">
+    <div class="reserve__side">
+      <p class="eyebrow scramble" data-text="08 — RESERVATION">08 — RESERVATION</p>
+      <h2 class="h2 split-words">ご予約</h2>
+      <p class="body" data-reveal="skew">完全予約制です。ご予約は二か月前の一日より承ります。<br>アレルギー・苦手な食材はお気軽にお知らせください。</p>
+      <p class="reserve__tel" data-reveal="rotate">TEL <a href="tel:0300000000">03-0000-0000</a></p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <input type="text" id="fName" required placeholder=" " autocomplete="name">
+        <label for="fName">お名前</label><span class="field__line"></span>
+      </div>
+      <div class="field">
+        <input type="email" id="fMail" required placeholder=" " autocomplete="email">
+        <label for="fMail">メールアドレス</label><span class="field__line"></span>
+      </div>
+      <div class="field field--date">
+        <input type="text" id="fDate" required placeholder=" " readonly>
+        <label for="fDate">ご来店日</label><span class="field__line"></span>
+        <div class="cal" id="cal" aria-hidden="true"></div>
+      </div>
+      <div class="form__row">
+        <p class="form__label">人数</p>
+        <div class="guests">
+          <button type="button" class="guests__btn" data-d="-1" aria-label="減らす">−</button>
+          <div class="guests__num" id="guestNum"><span>2</span></div>
+          <button type="button" class="guests__btn" data-d="1" aria-label="増やす">＋</button>
+          <span class="guests__unit">名様</span>
+        </div>
+      </div>
+      <div class="form__row">
+        <p class="form__label">お時間</p>
+        <div class="slots">
+          <label class="slot"><input type="radio" name="time" value="17:30" checked><span>17:30</span></label>
+          <label class="slot"><input type="radio" name="time" value="18:00"><span>18:00</span></label>
+          <label class="slot"><input type="radio" name="time" value="20:00"><span>20:00</span></label>
+          <label class="slot"><input type="radio" name="time" value="20:30"><span>20:30</span></label>
+        </div>
+      </div>
+      <button type="submit" class="submit ripple" id="submit">
+        <span class="submit__text">予約をリクエスト</span>
+        <span class="submit__spin"></span>
+        <svg class="submit__check" viewBox="0 0 40 40"><path d="M10 21 L17 28 L30 13"/></svg>
+      </button>
+      <p class="form__msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== ACCESS (#100) ===== -->
+<section class="section access" id="access">
+  <div class="access__grid">
+    <div class="map" id="map">
+      <svg viewBox="0 0 600 400" class="map__svg" aria-hidden="true">
+        <g class="map__roads">
+          <path d="M0 120 L600 90"/><path d="M0 280 L600 300"/><path d="M150 0 L180 400"/><path d="M420 0 L400 400"/>
+          <path d="M0 200 L600 200" class="map__main"/><path d="M290 0 L300 400" class="map__main"/>
+        </g>
+        <g class="map__blocks">
+          <rect x="190" y="110" width="90" height="80" rx="4"/><rect x="310" y="105" width="80" height="85" rx="4"/>
+          <rect x="190" y="212" width="90" height="70" rx="4"/><rect x="310" y="212" width="80" height="75" rx="4"/>
+          <rect x="20" y="130" width="120" height="60" rx="4"/><rect x="440" y="215" width="140" height="70" rx="4"/>
+        </g>
+        <text x="460" y="80" class="map__label">銀座駅</text>
+        <text x="40" y="320" class="map__label">東銀座駅</text>
+      </svg>
+      <div class="pin"><span class="pin__pulse"></span><svg viewBox="0 0 40 52"><path d="M20 0C9 0 0 9 0 20c0 15 20 32 20 32s20-17 20-32C40 9 31 0 20 0z"/><circle cx="20" cy="20" r="7"/></svg></div>
+    </div>
+    <div class="access__info">
+      <p class="eyebrow scramble" data-text="09 — ACCESS">09 — ACCESS</p>
+      <h2 class="h2 split-words">アクセス</h2>
+      <dl class="info" data-stagger>
+        <div><dt>住所</dt><dd>東京都中央区銀座0-0-0 燈ビル 2F</dd></div>
+        <div><dt>最寄駅</dt><dd>銀座駅 A0出口より徒歩3分</dd></div>
+        <div><dt>営業時間</dt><dd>17:30 — 23:00（L.O. 21:30）</dd></div>
+        <div><dt>定休日</dt><dd>日曜・祝日</dd></div>
+        <div><dt>席数</dt><dd>カウンター10席・個室1室（4名様まで）</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER (#99) ===== -->
+<footer class="footer">
+  <p class="footer__logo" aria-label="AKARI">AKARI</p>
+  <div class="footer__row">
+    <p>© 2026 SUMIBI KAPPO AKARI</p>
+    <ul class="footer__links">
+      <li><a href="#concept" class="wave-hover">Concept</a></li>
+      <li><a href="#menu" class="wave-hover">Menu</a></li>
+      <li><a href="#reserve" class="wave-hover">Reserve</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- floating reserve (#27 #28) -->
+<a href="#reserve" class="float-cta" aria-label="予約する"><span>予約</span></a>
+
+<!-- back to top (#98) -->
+<button class="totop" id="totop" aria-label="ページトップへ">
+  <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" class="totop__bg"/><circle cx="25" cy="25" r="22" class="totop__ring"/></svg>
+  <span>↑</span>
+</button>
+
+<!-- Motion Index (demo tool) -->
+<button class="mi-toggle" id="miToggle" aria-expanded="false"><b>100</b> Motions</button>
+<aside class="mi-panel" id="miPanel" aria-hidden="true">
+  <div class="mi-panel__head"><p>MOTION INDEX</p><small>クリックで該当箇所へ移動</small></div>
+  <ol class="mi-panel__list" id="miList"></ol>
+</aside>
+
+<script src="js/main.js"></script>
+</body>
+</html>
